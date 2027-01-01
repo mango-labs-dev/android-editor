@@ -1,12 +1,13 @@
 plugins {
   alias(libs.plugins.android.application)
-  alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
 }
 
 android {
   namespace = "dev.mangolabs.quilleditor.sample"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) { minorApiLevel = 2 }
+  }
 
   defaultConfig {
     applicationId = "dev.mangolabs.quilleditor.sample"
@@ -28,7 +29,10 @@ android {
   }
 
   kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
+    compilerOptions {
+      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
   }
 
   buildTypes {

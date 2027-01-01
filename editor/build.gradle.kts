@@ -1,6 +1,5 @@
 plugins {
   alias(libs.plugins.android.library)
-  alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.kotlin.serialization)
   alias(libs.plugins.dokka)
@@ -9,7 +8,9 @@ plugins {
 
 android {
   namespace = "dev.mangolabs.quilleditor"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) { minorApiLevel = 2 }
+  }
 
   defaultConfig {
     minSdk = 34
@@ -28,7 +29,10 @@ android {
   }
 
   kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
+    compilerOptions {
+      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
   }
 
   buildTypes {
