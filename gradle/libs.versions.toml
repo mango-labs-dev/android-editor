@@ -1,12 +1,12 @@
 [versions]
-agp                    = "8.10.0"
-kotlin                 = "2.0.21"
-compose-bom            = "2024.12.01"
-activity-compose       = "1.9.3"
-core-ktx               = "1.15.0"
-kotlinx-serialization  = "1.7.3"
-dokka                  = "2.0.0"
-lifecycle              = "2.8.7"
+agp                    = "9.5.3"
+kotlin                 = "2.5.0"
+compose-bom            = "2026.12.00"
+activity-compose       = "1.13.1"
+core-ktx               = "1.20.0"
+kotlinx-serialization  = "1.13.0"
+dokka                  = "2.3.1"
+lifecycle              = "2.11.1"
 
 # Test
 junit                  = "4.13.2"
@@ -46,7 +46,6 @@ androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espres
 [plugins]
 android-application    = { id = "com.android.application",                 version.ref = "agp" }
 android-library        = { id = "com.android.library",                     version.ref = "agp" }
-kotlin-android         = { id = "org.jetbrains.kotlin.android",            version.ref = "kotlin" }
 kotlin-compose         = { id = "org.jetbrains.kotlin.plugin.compose",     version.ref = "kotlin" }
 kotlin-serialization   = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 dokka                  = { id = "org.jetbrains.dokka",                     version.ref = "dokka" }
