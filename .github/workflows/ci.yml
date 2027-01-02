@@ -27,21 +27,14 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
 
       - name: Assemble
         run: ./gradlew assemble --stacktrace
 
       - name: Unit tests
         run: ./gradlew test --stacktrace
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-reports
-          path: |
-            **/build/reports/tests/
-            **/build/test-results/
 
   instrumented:
     name: Instrumented Tests
@@ -59,6 +52,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
 
       - name: Enable KVM
         run: |
@@ -74,12 +69,3 @@ jobs:
           target: google_apis
           arch: x86_64
           script: ./gradlew :editor:connectedDebugAndroidTest --stacktrace
-
-      - name: Upload instrumented test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: instrumented-test-reports
-          path: |
-            **/build/reports/androidTests/
-            **/build/outputs/androidTest-results/
